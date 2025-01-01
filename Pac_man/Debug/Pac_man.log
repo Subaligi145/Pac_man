@@ -1,0 +1,6 @@
+﻿  Harita.cpp
+  Main.cpp
+C:\Users\lenovo\source\repos\Pac_man\Pac_man\Main.cpp(73,31): warning C4018: '<': işaretli/işaretsiz uyuşmazlığı
+C:\Users\lenovo\source\repos\Pac_man\Pac_man\Main.cpp(74,31): warning C4018: '<': işaretli/işaretsiz uyuşmazlığı
+  Kod Üretiliyor...
+  Pac_man.vcxproj -> C:\Users\lenovo\source\repos\Pac_man\Debug\Pac_man.exe
