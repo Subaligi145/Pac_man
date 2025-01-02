@@ -3,6 +3,9 @@
 #include <string>
 #include <fstream>
 #include <iostream>
+#include <cstdlib>
+#include <ctime>
+
 
 class Map {
 public:
@@ -17,6 +20,9 @@ public:
                 cell.setPosition(j * 20.f, i * 20.f);
                 if (layout[i][j] == 1) {
                     cell.setFillColor(sf::Color::Blue);
+                }
+                else if (layout[i][j] == 2) {
+                    cell.setFillColor(sf::Color::White);
                 }
                 else {
                     cell.setFillColor(sf::Color::Black);
@@ -44,7 +50,7 @@ private:
         while (std::getline(file, line)) {
             std::vector<int> row;
             for (char c : line) {
-                if (c == '0' || c == '1') {
+                if (c == '0' || c == '1' || c == '2') {
                     row.push_back(c - '0');
                 }
             }
@@ -54,6 +60,7 @@ private:
         file.close();
     }
 };
+
 
 class Character {
 public:
@@ -72,7 +79,7 @@ public:
         const auto& layout = gameMap.getLayout();
         if (newX >= 0 && newX < layout.size() &&
             newY >= 0 && newY < layout[0].size() &&
-            layout[newX][newY] == 0) {
+            layout[newX][newY] != 1) { 
             x = newX;
             y = newY;
         }
@@ -90,24 +97,49 @@ protected:
     sf::Color color;
 };
 
+
 class Pacman : public Character {
 public:
     Pacman(int x, int y) : Character(x, y, sf::Color::Yellow) {}
 };
 
+
 class Ghost : public Character {
 public:
-    Ghost(int x, int y) : Character(x, y, sf::Color::Red) {}
+    Ghost(int x, int y, sf::Color color) : Character(x, y, color) {}
+
+    void randomMove(const Map& gameMap, float deltaTime, float& timer, float speed) {
+        timer += deltaTime;
+        if (timer >= speed) { 
+            const std::vector<std::string> directions = { "up", "down", "left", "right" };
+            move(directions[rand() % directions.size()], gameMap);
+            timer = 0; 
+        }
+    }
 };
 
-int main() {
-    sf::RenderWindow window(sf::VideoMode(400, 400), "Pacman Game");
 
-    Map gameMap("map.txt"); // map.txt contains 0s and 1s
+int main() {
+    srand(static_cast<unsigned>(time(0))); 
+    sf::RenderWindow window(sf::VideoMode(800, 800), "Pacman Game");
+    
+
+    Map gameMap("map.txt"); 
     Pacman pacman(1, 1);
-    Ghost ghost(3, 3);
+
+    // Üç farklý hayalet
+    Ghost ghost1(3, 3, sf::Color::Red);
+    Ghost ghost2(5, 5, sf::Color::Cyan);
+    Ghost ghost3(7, 7, sf::Color::Magenta);
+
+    float ghost1Timer = 0, ghost2Timer = 0, ghost3Timer = 0; 
+    float ghostSpeed = 0.5f; 
+
+    sf::Clock clock; 
 
     while (window.isOpen()) {
+        float deltaTime = clock.restart().asSeconds();
+
         sf::Event event;
         while (window.pollEvent(event)) {
             if (event.type == sf::Event::Closed)
@@ -121,10 +153,18 @@ int main() {
             }
         }
 
+        
+        ghost1.randomMove(gameMap, deltaTime, ghost1Timer, ghostSpeed);
+        ghost2.randomMove(gameMap, deltaTime, ghost2Timer, ghostSpeed);
+        ghost3.randomMove(gameMap, deltaTime, ghost3Timer, ghostSpeed);
+
+        
         window.clear();
         gameMap.display(window);
         pacman.draw(window);
-        ghost.draw(window);
+        ghost1.draw(window);
+        ghost2.draw(window);
+        ghost3.draw(window);
         window.display();
     }
 

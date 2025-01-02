@@ -22,4 +22,9 @@
       <Filter>Kaynak Dosyalar</Filter>
     </ClCompile>
   </ItemGroup>
+  <ItemGroup>
+    <Text Include="map.txt">
+      <Filter>Kaynak Dosyaları</Filter>
+    </Text>
+  </ItemGroup>
 </Project>
