@@ -13,6 +13,9 @@
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
     </Filter>
+    <Filter Include="fonts">
+      <UniqueIdentifier>{63336f16-2512-4d1d-8758-ba81d42c6db3}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Main.cpp">
@@ -26,5 +29,10 @@
     <Text Include="map.txt">
       <Filter>Kaynak Dosyaları</Filter>
     </Text>
+  </ItemGroup>
+  <ItemGroup>
+    <Font Include="..\..\DejaVuSans-Bold.ttf">
+      <Filter>fonts</Filter>
+    </Font>
   </ItemGroup>
 </Project>

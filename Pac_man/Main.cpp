@@ -6,7 +6,6 @@
 #include <cstdlib>
 #include <ctime>
 
-
 class Map {
 public:
     Map(const std::string& filename) {
@@ -21,15 +20,27 @@ public:
                 if (layout[i][j] == 1) {
                     cell.setFillColor(sf::Color::Blue);
                 }
-                else if (layout[i][j] == 2) {
-                    cell.setFillColor(sf::Color::White);
-                }
-                else {
+                else if (layout[i][j] == 0) {
                     cell.setFillColor(sf::Color::Black);
                 }
                 window.draw(cell);
+
+                if (layout[i][j] == 2) { // Display collectible as a circle
+                    sf::CircleShape collectible(5.f);
+                    collectible.setPosition(j * 20.f + 7.5f, i * 20.f + 7.5f);
+                    collectible.setFillColor(sf::Color::White);
+                    window.draw(collectible);
+                }
             }
         }
+    }
+
+    bool collect(int x, int y) {
+        if (layout[x][y] == 2) {
+            layout[x][y] = 0; // Mark as collected
+            return true;
+        }
+        return false;
     }
 
     const std::vector<std::vector<int>>& getLayout() const {
@@ -61,7 +72,6 @@ private:
     }
 };
 
-
 class Character {
 public:
     Character(int x, int y, sf::Color color) : x(x), y(y), color(color) {}
@@ -79,7 +89,7 @@ public:
         const auto& layout = gameMap.getLayout();
         if (newX >= 0 && newX < layout.size() &&
             newY >= 0 && newY < layout[0].size() &&
-            layout[newX][newY] != 1) { 
+            layout[newX][newY] != 1) {
             x = newX;
             y = newY;
         }
@@ -92,17 +102,32 @@ public:
         window.draw(shape);
     }
 
+    int getX() const { return x; }
+    int getY() const { return y; }
+
 protected:
     int x, y;
     sf::Color color;
 };
 
-
 class Pacman : public Character {
 public:
-    Pacman(int x, int y) : Character(x, y, sf::Color::Yellow) {}
-};
+    Pacman(int x, int y) : Character(x, y, sf::Color::Yellow), score(0) {}
 
+    void move(const std::string& direction, Map& gameMap) {
+        Character::move(direction, gameMap);
+
+        // Check if collectible is at the new position
+        if (gameMap.collect(x, y)) {
+            ++score;
+        }
+    }
+
+    int getScore() const { return score; }
+
+private:
+    int score;
+};
 
 class Ghost : public Character {
 public:
@@ -110,32 +135,36 @@ public:
 
     void randomMove(const Map& gameMap, float deltaTime, float& timer, float speed) {
         timer += deltaTime;
-        if (timer >= speed) { 
+        if (timer >= speed) {
             const std::vector<std::string> directions = { "up", "down", "left", "right" };
             move(directions[rand() % directions.size()], gameMap);
-            timer = 0; 
+            timer = 0;
         }
     }
 };
 
-
 int main() {
-    srand(static_cast<unsigned>(time(0))); 
+    srand(static_cast<unsigned>(time(0)));
     sf::RenderWindow window(sf::VideoMode(800, 800), "Pacman Game");
-    
 
-    Map gameMap("map.txt"); 
-    Pacman pacman(1, 1);
+    Map gameMap("map.txt");
+    Pacman pacman(2, 2);
 
-    // Üç farklý hayalet
     Ghost ghost1(3, 3, sf::Color::Red);
     Ghost ghost2(5, 5, sf::Color::Cyan);
     Ghost ghost3(7, 7, sf::Color::Magenta);
 
-    float ghost1Timer = 0, ghost2Timer = 0, ghost3Timer = 0; 
-    float ghostSpeed = 0.5f; 
+    float ghost1Timer = 0, ghost2Timer = 0, ghost3Timer = 0;
+    float ghostSpeed = 0.5f;
 
-    sf::Clock clock; 
+    sf::Clock clock;
+
+    sf::Font font;
+    if (!font.loadFromFile("C:\\Users\\berka\\Desktop\\DejaVuSans-Bold.ttf")) {
+        std::cerr << "Error: Could not load font from fonts/DejaVuSans-Bold.ttf!" << std::endl;
+        return -1;
+    }
+
 
     while (window.isOpen()) {
         float deltaTime = clock.restart().asSeconds();
@@ -153,20 +182,34 @@ int main() {
             }
         }
 
-        
         ghost1.randomMove(gameMap, deltaTime, ghost1Timer, ghostSpeed);
         ghost2.randomMove(gameMap, deltaTime, ghost2Timer, ghostSpeed);
         ghost3.randomMove(gameMap, deltaTime, ghost3Timer, ghostSpeed);
 
-        
         window.clear();
         gameMap.display(window);
         pacman.draw(window);
         ghost1.draw(window);
         ghost2.draw(window);
         ghost3.draw(window);
-        window.display();
-    }
 
-    return 0;
-}
+        // Enhanced Score Display
+        sf::RectangleShape scoreBackground(sf::Vector2f(220.f, 50.f));
+        scoreBackground.setFillColor(sf::Color(0, 0, 0, 200)); // Semi-transparent dark background
+        scoreBackground.setOutlineThickness(2.f);
+        scoreBackground.setOutlineColor(sf::Color::Yellow);    // Add an outline for a stylish effect
+        scoreBackground.setPosition(5.f, 5.f);
+
+        sf::Text scoreText;
+        scoreText.setFont(font);                      // Set the loaded font
+        scoreText.setString("Score: " + std::to_string(pacman.getScore()));
+        scoreText.setCharacterSize(24);               // Larger font size
+        scoreText.setFillColor(sf::Color::White);     // White text for contrast
+        scoreText.setStyle(sf::Text::Bold | sf::Text::Italic); // Bold and italic style for emphasis
+        scoreText.setPosition(20.f, 15.f);            // Position the text within the background
+
+        // Draw the background and the text
+        window.draw(scoreBackground);
+        window.draw(scoreText);
+    }
+        
