@@ -1,4 +1,14 @@
 ﻿  Main.cpp
-C:\Users\berka\source\repos\pac\Pac_man\Main.cpp(112,35): warning C4018: '<': işaretli/işaretsiz uyuşmazlığı
-C:\Users\berka\source\repos\pac\Pac_man\Main.cpp(113,35): warning C4018: '<': işaretli/işaretsiz uyuşmazlığı
+C:\Users\berka\source\repos\pac\Pac_man\Character.h(22,31): warning C4018: '<': işaretli/işaretsiz uyuşmazlığı
+  ('Main.cpp' kaynak dosyası derleniyor)
+  
+C:\Users\berka\source\repos\pac\Pac_man\Character.h(22,68): warning C4018: '<': işaretli/işaretsiz uyuşmazlığı
+  ('Main.cpp' kaynak dosyası derleniyor)
+  
+C:\Users\berka\source\repos\pac\Pac_man\Character.h(104,35): warning C4018: '<': işaretli/işaretsiz uyuşmazlığı
+  ('Main.cpp' kaynak dosyası derleniyor)
+  
+C:\Users\berka\source\repos\pac\Pac_man\Character.h(105,35): warning C4018: '<': işaretli/işaretsiz uyuşmazlığı
+  ('Main.cpp' kaynak dosyası derleniyor)
+  
   Pac_man.vcxproj -> C:\Users\berka\source\repos\pac\Debug\Pac_man.exe

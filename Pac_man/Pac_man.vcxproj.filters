@@ -39,5 +39,14 @@
     <ClInclude Include="StartScreen.h">
       <Filter>Kaynak Dosyaları</Filter>
     </ClInclude>
+    <ClInclude Include="GameUI.h">
+      <Filter>Kaynak Dosyaları</Filter>
+    </ClInclude>
+    <ClInclude Include="Character.h">
+      <Filter>Kaynak Dosyaları</Filter>
+    </ClInclude>
+    <ClInclude Include="Map.h">
+      <Filter>Kaynak Dosyaları</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>
