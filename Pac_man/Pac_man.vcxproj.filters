@@ -35,4 +35,9 @@
       <Filter>fonts</Filter>
     </Font>
   </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="StartScreen.h">
+      <Filter>Kaynak Dosyaları</Filter>
+    </ClInclude>
+  </ItemGroup>
 </Project>

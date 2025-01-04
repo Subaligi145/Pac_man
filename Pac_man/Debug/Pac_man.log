@@ -1,4 +1,4 @@
 ﻿  Main.cpp
-C:\Users\berka\Desktop\pac__\Pac_man\Main.cpp(90,31): warning C4018: '<': işaretli/işaretsiz uyuşmazlığı
-C:\Users\berka\Desktop\pac__\Pac_man\Main.cpp(91,31): warning C4018: '<': işaretli/işaretsiz uyuşmazlığı
-C:\Users\berka\Desktop\pac__\Pac_man\Main.cpp(146,12): error C1075: '{': eşleşen hiçbir belirteç bulunamadı
+C:\Users\berka\source\repos\pac\Pac_man\Main.cpp(112,35): warning C4018: '<': işaretli/işaretsiz uyuşmazlığı
+C:\Users\berka\source\repos\pac\Pac_man\Main.cpp(113,35): warning C4018: '<': işaretli/işaretsiz uyuşmazlığı
+  Pac_man.vcxproj -> C:\Users\berka\source\repos\pac\Debug\Pac_man.exe
