@@ -142,12 +142,6 @@
   <ItemGroup>
     <Font Include="..\..\DejaVuSans-Bold.ttf" />
   </ItemGroup>
-  <ItemGroup>
-    <ClInclude Include="Character.h" />
-    <ClInclude Include="GameUI.h" />
-    <ClInclude Include="Map.h" />
-    <ClInclude Include="StartScreen.h" />
-  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
